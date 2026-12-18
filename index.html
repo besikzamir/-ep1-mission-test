@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פרק 1 במצב משימה</title>
+<meta name="claude:search" content="דוגמה אינטראקטיבית של פרק 1 בסדרת חינוך פיננסי לילדים, במבנה משימה. הצופה מצטרף לצוות, הסרטון עוצר בשאלות, ולוחצים על תשובה כדי לאסוף צדפים במונה שעל המסך. בדומה לסרטונים אינטראקטיביים לילדים בסגנון דורה, עם מפת תחנות ומסך סיום.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:#0b3d4a;--sea2:#0f5566;--sand:#f6dfae;--shell:#ff7f8e;--ink:light-dark(#14262b,#f2ead8);--bg:light-dark(#fbf3e2,#0a1d22);--card:light-dark(#fff,#12303a);--mut:light-dark(#5a6a6e,#a9b9bb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sea);color:var(--sand);padding:18px 16px 14px}
+header div,main{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;font-weight:800}
+header p{margin:6px 0 0;color:#cfe3e4}
+.stagewrap{background:var(--sea);padding:0 16px 22px}
+.stage{position:relative;max-width:1100px;margin:0 auto;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px #0007}
+video{width:100%;height:100%;display:block}
+.hud{position:absolute;inset:0;pointer-events:none}
+.counter{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:6px;background:#0b3d4acc;color:var(--sand);border-radius:40px;padding:4px 14px 4px 8px;font-weight:800;font-size:clamp(16px,2.6vw,26px)}
+.counter svg{width:1.6em;height:1.6em}
+.counter.bump{animation:bump .6s}
+@keyframes bump{40%{transform:scale(1.35)}}
+.map{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:4px;background:#0b3d4acc;border-radius:40px;padding:5px 10px;color:var(--sand);font-size:clamp(11px,1.6vw,15px);font-weight:600}
+.map i{display:inline-block;width:1.7em;height:1.7em;border-radius:50%;border:2px solid var(--sand);text-align:center;line-height:1.5em;font-style:normal;opacity:.55}
+.map i.on{background:var(--shell);border-color:var(--shell);color:#fff;opacity:1}
+.map b{width:14px;height:2px;background:var(--sand);opacity:.5}
+.toast{position:absolute;bottom:12%;left:50%;transform:translate(-50%,20px);background:var(--sand);color:var(--sea);font-weight:800;font-size:clamp(16px,3vw,30px);padding:8px 22px;border-radius:14px;opacity:0;transition:.35s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.ov{position:absolute;inset:0;display:none;place-items:center;background:#0b3d4ab3;backdrop-filter:blur(3px);pointer-events:auto;padding:4%}
+.ov.show{display:grid}
+.q{background:var(--sand);color:var(--sea);border-radius:20px;padding:clamp(12px,3vw,30px);width:min(92%,720px);text-align:center;box-shadow:0 8px 0 #c9a96b}
+.q h2{margin:0 0 4px;font-size:clamp(20px,4vw,40px);line-height:1.1;font-weight:800}
+.q p{margin:0 0 12px;font-size:clamp(13px,2vw,19px)}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.opts button,.big{font:800 clamp(15px,2.4vw,24px) Rubik,sans-serif;min-height:52px;border:0;border-radius:14px;padding:10px 14px;cursor:pointer;background:var(--sea);color:#fff;box-shadow:0 5px 0 #062731}
+.opts button:active,.big:active{transform:translateY(3px);box-shadow:0 2px 0 #062731}
+.opts button.no{background:#9aa;animation:shake .4s}
+.opts button.yes{background:#1f9d63}
+.big{background:var(--shell);box-shadow:0 5px 0 #c2505e;margin-top:6px}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.hint{min-height:1.5em;font-weight:600;color:#a33b49;margin-top:10px;font-size:clamp(13px,2vw,19px)}
+.fly{position:absolute;width:60px;height:60px;pointer-events:none;transition:all .8s cubic-bezier(.5,-0.3,.6,1);z-index:5}
+.ctrl{max-width:1100px;margin:12px auto 0;display:flex;gap:10px;flex-wrap:wrap}
+.ctrl button{font:600 15px Rubik,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #ffffff55;background:transparent;color:var(--sand);cursor:pointer}
+main{padding:24px 16px 50px}
+h3{font-size:24px;margin:26px 0 8px}
+.steps{display:grid;gap:8px}
+.steps button{display:flex;gap:12px;align-items:center;text-align:start;width:100%;font:16px Rubik,sans-serif;color:var(--ink);background:var(--card);border:1px solid #8883;border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px}
+.steps time{font-weight:800;color:var(--shell);min-width:3.2em;direction:ltr}
+.steps span b{display:block}
+.steps small{color:var(--mut)}
+.note{color:var(--mut);font-size:14px}
+ul{padding-inline-start:20px}
+@media (max-width:760px),(max-height:500px){.ov.show{position:fixed;inset:0;z-index:50;overflow-y:auto;background:#0b3d4af2;align-content:center}.q{width:min(96%,560px)}.opts button{min-height:56px}}
+.ov{overflow-y:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>פרק 1 במצב משימה: דוגמה בלי לצלם אף שוט חדש</h1>
+<p>אותו סרטון בדיוק (גרסה 40). כל מה שהילד רואה כתוב בניקוד. מעליו: גיוס לצוות, מונה צדפים, מפה עם 3 תחנות ו-8 עצירות שבהן הילד לוחץ על תשובה.</p>
+</div></header>
+
+<div class="stagewrap">
+<div class="stage" id="stage">
+  <video id="v" src="ep1_v40.mp4" playsinline preload="auto"></video>
+  <div class="hud">
+    <div class="counter" id="cnt"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#shell"/></svg><span id="n">0</span></div>
+    <div class="map" id="map"><span>הַמְּשִׂימָה:</span><i>1</i><b></b><i>2</i><b></b><i>3</i><b></b><i>★</i></div>
+    <div class="toast" id="toast"></div>
+  </div>
+  <div class="ov show" id="ov"><div class="q" id="q"></div></div>
+</div>
+<div class="ctrl">
+  <button id="pp" type="button">עצירה</button>
+  <button id="rs" type="button">להתחיל מההתחלה</button>
+</div>
+</div>
+
+<main>
+<h3>מה הילד עושה, ומתי</h3>
+<p class="note">לחיצה על שורה קופצת לרגע הזה בסרטון. כל השאלות לפניו נספרות כאילו נענו.</p>
+<div class="steps" id="steps"></div>
+
+<h3>מה חסר כדי שזו תהיה הגרסה האמיתית</h3>
+<ul>
+<li><b>קול במקום טקסט.</b> הגיוס, התשובות והרמזים נקראים בקול של נועה (בערך 15 משפטים קצרים ב-ElevenLabs). ילד בן 7 לא צריך לקרוא כדי לשחק.</li>
+<li><b>עיצוב סופי.</b> המונה, המפה והכרטיסים בסגנון הסדרה, עם צליל קבוע לכל צדף.</li>
+<li><b>אותו קוד עובד גם באפליקציה.</b> זו בדיוק ההתנהגות של שלב 2 באפליקציה: הסרטון עוצר, הילד לוחץ, תשובה נכונה = צדף, תשובה לא נכונה = רמז וניסיון נוסף.</li>
+</ul>
+<p class="note">הסרטון כאן דחוס לאיכות 540p כדי שייטען מהר. השאלות וזמני העצירה נבנו על התזמון של גרסה 40.</p>
+</main>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<g id="shell"><path d="M32 6c-12 0-22 10-22 23 0 15 10 27 22 29 12-2 22-14 22-29C54 16 44 6 32 6z" fill="#ff9aa6"/><path d="M32 12c-8 0-15 7-15 16 0 10 7 18 15 20 8-2 15-10 15-20 0-9-7-16-15-16z" fill="#ffc2c9"/><path d="M32 18c-5 0-9 4-9 10 0 6 4 11 9 12 5-1 9-6 9-12 0-6-4-10-9-10z" fill="#ff7f8e"/><circle cx="32" cy="29" r="4" fill="#fff4f5"/></g>
+</defs></svg>
+
+<script>
+{
+const v=document.getElementById('v'),ov=document.getElementById('ov'),q=document.getElementById('q'),nEl=document.getElementById('n'),cnt=document.getElementById('cnt'),toastEl=document.getElementById('toast'),mapIs=[...document.querySelectorAll('#map i')],pp=document.getElementById('pp');
+let shells=0,actx=null,toastT=0,busy=false;
+const tone=(f,d,type='sine',when=0)=>{try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.18,actx.currentTime+when);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+when+d);o.connect(g).connect(actx.destination);o.start(actx.currentTime+when);o.stop(actx.currentTime+when+d)}catch(e){}};
+const yay=()=>{tone(660,.15,'triangle');tone(880,.15,'triangle',.1);tone(1320,.3,'triangle',.2)};
+const boo=()=>tone(200,.25,'square');
+const toast=(t,ms=2600)=>{toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('show'),ms)};
+const addShell=()=>{shells++;nEl.textContent=shells;cnt.classList.remove('bump');void cnt.offsetWidth;cnt.classList.add('bump')};
+const station=k=>mapIs.forEach((e,i)=>e.classList.toggle('on',i<k));
+
+// events: q = pause + question; toast = no pause; st = station
+const EV=[
+ {t:9.3,kind:'q',lab:'תַּחֲנַת פְּתִיחָה',h:'מָה תּוֹם רוֹצֶה לְהַשִּׂיג?',o:['כַּדּוּר','עוּגָה','לֶחֶם'],a:0,hint:['','תּוֹם רוֹצֶה מַשֶּׁהוּ שֶׁמְּשַׂחֲקִים בּוֹ! נַסּוּ שׁוּב!','תּוֹם רוֹצֶה מַשֶּׁהוּ שֶׁמְּשַׂחֲקִים בּוֹ! נַסּוּ שׁוּב!'],after:()=>toast('הַמְּשִׂימָה: לְהַשִּׂיג לְתוֹם כַּדּוּר!',3200)},
+ {t:58.1,kind:'st',k:1,msg:'תַּחֲנָה 1: הַסַּנְדְּלָרִית'},
+ {t:62.2,kind:'toast',msg:'שְׁמַעְתֶּם אֶת זֶה כְּבָר? תַּגִּידוּ אִתָּהּ!',ms:3800},
+ {t:69.4,kind:'st',k:2,msg:'תַּחֲנָה 2: הַדַּיָּג'},
+ {t:71.55,kind:'q',lab:'תַּחֲנָה 2',h:'הַדַּיָּג יִרְצֶה תַּפּוּחִים?',o:['כֵּן','לֹא'],a:1,hint:['תִּסְתַּכְּלוּ טוֹב... מָה עוֹמֵד לְיַד הַבִּקְתָּה שֶׁל הַדַּיָּג?','']},
+ {t:73.4,kind:'toast',msg:'פַּעַם שְׁלִישִׁית! כֻּלָּם יַחַד: תַּפּוּחִים? לֹא צָרִיךְ!',ms:3000},
+ {t:95.4,kind:'q',lab:'תַּחֲנָה 2',h:'לְאָן נֶעֶלְמוּ כָּל הַתַּפּוּחִים שֶׁל תּוֹם?',o:['הָעֵז אָכְלָה אוֹתָם','נָפְלוּ לַיָּם','הַדַּיָּג לָקַח'],a:0,hint:['','מִי רָץ אַחֲרֵי תּוֹם כָּל הַדֶּרֶךְ? נַסּוּ שׁוּב!','מִי רָץ אַחֲרֵי תּוֹם כָּל הַדֶּרֶךְ? נַסּוּ שׁוּב!']},
+ {t:119.05,kind:'q',lab:'תַּחֲנָה 3',h:'מָה אַתֶּם הֲיִיתֶם עוֹשִׂים?',o:['לִבְחֹר דָּבָר אֶחָד שֶׁכֻּלָּם יַסְכִּימוּ לְקַבֵּל','לִצְעֹק יוֹתֵר חָזָק','לָלֶכֶת הַבַּיְתָה'],a:0,hint:['','אֲבָל תּוֹם עֲדַיִן צָרִיךְ כַּדּוּר! מָה יַעֲזֹר לְכֻלָּם לְהַחְלִיף? נַסּוּ שׁוּב!','אֲבָל תּוֹם עֲדַיִן צָרִיךְ כַּדּוּר! מָה יַעֲזֹר לְכֻלָּם לְהַחְלִיף? נַסּוּ שׁוּב!']},
+ {t:121.1,kind:'st',k:3,msg:'תַּחֲנָה 3: הָרַעְיוֹן שֶׁל נוֹעָה'},
+ {t:134.65,kind:'q',lab:'תַּחֲנָה 3 · נִחוּשׁ',h:'מָה כֻּלָּם יַסְכִּימוּ לְקַבֵּל?',p:'כָּל נִחוּשׁ שָׁוֶה צֶדֶף. נוֹעָה תִּבְדֹּק!',o:['אֶבֶן','תַּפּוּחַ','צֶדֶף'],a:-1,ok:'בּוֹאוּ נִבְדֹּק!'},
+ {t:202.95,kind:'q',lab:'הַמִּלָּה הַחֲדָשָׁה',h:'אָז מָה הַצֶּדֶף הָפַךְ לִהְיוֹת?',o:['כֶּסֶף','אֹכֶל','צַעֲצוּעַ'],a:0,hint:['','עִם הַצֶּדֶף קָנוּ סַנְדָּלִים, דָּגִים וְלֶחֶם... אֵיךְ קוֹרְאִים לָזֶה? נַסּוּ שׁוּב!','עִם הַצֶּדֶף קָנוּ סַנְדָּלִים, דָּגִים וְלֶחֶם... אֵיךְ קוֹרְאִים לָזֶה? נַסּוּ שׁוּב!'],after:()=>{station(4);setTimeout(()=>toast('אֲסַפְתֶּם '+shells+' צְדָפִים. זֶה בְּעֶצֶם כֶּסֶף!',3800),2400)}},
+ {t:238.05,kind:'q',lab:'חִידוֹן',h:'לָמָּה צֶדֶף הָיָה כֶּסֶף טוֹב יוֹתֵר מִתַּפּוּחַ?',o:['כִּי הוּא טָעִים יוֹתֵר','כִּי הוּא לֹא נִרְקָב וְקַל לִסְחֹב אוֹתוֹ'],a:1,hint:['צֶדֶף טָעִים?! אֶת צֶדֶף לֹא אוֹכְלִים! נַסּוּ שׁוּב!','']},
+ {t:254.2,kind:'q',lab:'חִידוֹן',h:'מָה הוֹפֵךְ מַשֶּׁהוּ לְכֶסֶף?',o:['שֶׁכֻּלָּם מַסְכִּימִים לְקַבֵּל אוֹתוֹ','שֶׁהוּא גָּדוֹל וְכָבֵד'],a:0,hint:['','אֶבֶן גְּדוֹלָה וּכְבֵדָה... אַף אֶחָד לֹא רָצָה אוֹתָהּ! נַסּוּ שׁוּב!']},
+ {t:295.4,kind:'end',lab:'סוֹף'}
+];
+EV.forEach(e=>e.done=false);
+
+const optsHTML=e=>e.o.map((s,i)=>`<button type="button" data-i="${i}">${s}</button>`).join('');
+function ask(e){
+  busy=true;v.pause();
+  q.innerHTML=`<p>${e.lab}</p><h2>${e.h}</h2>${e.p?`<p>${e.p}</p>`:''}<div class="opts">${optsHTML(e)}</div><div class="hint" aria-live="polite"></div>`;
+  ov.classList.add('show');
+  q.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,h=q.querySelector('.hint');
+    if(i===e.a||e.a<0){b.classList.add('yes');yay();addShell();h.style.color='#1f7a4f';h.textContent=e.ok||'יֵשׁ! עוֹד צֶדֶף לַצֶּוֶת!';
+      setTimeout(()=>{ov.classList.remove('show');busy=false;v.play().catch(()=>{});e.after&&e.after()},1300)}
+    else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');boo();h.style.color='';h.textContent=e.hint[i]}
+  });
+  q.querySelector('.opts button').focus();
+}
+function intro(){
+  q.innerHTML=`<p>הוֹדָעָה דְּחוּפָה מִנּוֹעָה</p><h2>תּוֹם רוֹצֶה כַּדּוּר, אֲבָל בַּכְּפָר עוֹד אֵין כֶּסֶף!</h2><p>אֲנִי צְרִיכָה עוֹזְרִים חֲכָמִים לַצֶּוֶת. כָּל תְּשׁוּבָה נְכוֹנָה שָׁוָה צֶדֶף. לָמָּה צְדָפִים? תְּגַלּוּ בַּסּוֹף!</p><button class="big" type="button" id="join">אֲנִי בַּצֶּוֶת!</button>`;
+  ov.classList.add('show');
+  let joined=false;const join=ev=>{if(joined)return;joined=true;ev&&ev.preventDefault&&ev.preventDefault();try{yay()}catch(e){}addShell();toast('צֶדֶף רִאשׁוֹן! בְּרוּכִים הַבָּאִים לַצֶּוֶת',2200);ov.classList.remove('show');const p=v.play();p&&p.catch&&p.catch(()=>{pp.textContent='הַמְשֵׁךְ ▶';toast('לחצו על "המשך" כדי להתחיל',4000)})};
+  const jb=document.getElementById('join');jb.addEventListener('click',join);jb.addEventListener('touchend',join);jb.addEventListener('pointerup',join);
+}
+function end(){
+  busy=true;v.pause();
+  q.innerHTML=`<p>הַמְּשִׂימָה הֻשְׁלְמָה!</p><h2>אֲסַפְתֶּם ${shells} מִתּוֹךְ 9 צְדָפִים</h2><p><b>הַמִּשְׁפָּט לַאֲרוּחַת הָעֶרֶב:</b><br>כֶּסֶף זֶה מַשֶּׁהוּ שֶׁכֻּלָּם מַסְכִּימִים לְקַבֵּל</p><p>וּבַבַּיִת: תִּמְצְאוּ מַשֶּׁהוּ שֶׁכֻּלָּם בַּבַּיִת מַסְכִּימִים לְקַבֵּל. וּבַפֶּרֶק הַבָּא: מָה אֶפְשָׁר לַעֲשׂוֹת עִם כָּל הַצְּדָפִים שֶׁלָּכֶם?</p><button class="big" type="button" id="again">עוֹד פַּעַם!</button>`;
+  ov.classList.add('show');tone(523,.2,'triangle');tone(659,.2,'triangle',.18);tone(784,.2,'triangle',.36);tone(1046,.5,'triangle',.54);
+  document.getElementById('again').onclick=restart;
+}
+function restart(){shells=0;nEl.textContent=0;station(0);EV.forEach(e=>e.done=false);v.currentTime=0;busy=false;intro()}
+function tick(){
+  if(!v.paused&&!busy){const t=v.currentTime;
+    for(const e of EV){if(e.done||t<e.t)continue;e.done=true;
+      if(e.kind==='q'){ask(e);break}
+      if(e.kind==='st'){station(e.k);toast(e.msg)}
+      if(e.kind==='toast')toast(e.msg,e.ms)
+      if(e.kind==='end'){end();break}}}
+  requestAnimationFrame(tick);
+}
+v.addEventListener('ended',()=>{const e=EV[EV.length-1];if(!e.done){e.done=true;end()}});
+v.addEventListener('play',()=>pp.textContent='עצירה');v.addEventListener('pause',()=>pp.textContent='המשך');
+pp.onclick=()=>{if(busy||ov.classList.contains('show'))return;v.paused?v.play().catch(()=>{}):v.pause()};
+document.getElementById('rs').onclick=restart;
+
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const qs=EV.filter(e=>e.kind==='q');
+document.getElementById('steps').innerHTML=`<button type="button" data-j="-1"><time>0:00</time><span><b>גיוס לצוות</b><small>נועה מזמינה את הילד להצטרף. צדף ראשון על הלחיצה.</small></span></button>`+
+ qs.map((e,j)=>`<button type="button" data-j="${j}"><time>${fmt(e.t)}</time><span><b>${e.h}</b><small>${e.lab} · ${e.o.join(' / ')}</small></span></button>`).join('');
+document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>{
+  const j=+b.dataset.j;document.getElementById('stage').scrollIntoView({behavior:'smooth',block:'center'});
+  if(j<0){restart();return}
+  const e=qs[j];shells=1+j;nEl.textContent=shells;
+  EV.forEach(x=>x.done=x.t<e.t);station(EV.filter(x=>x.kind==='st'&&x.t<e.t).length);
+  ov.classList.remove('show');busy=false;v.currentTime=Math.max(0,e.t-4);v.play();
+});
+intro();requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

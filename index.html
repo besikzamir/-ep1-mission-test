@@ -30,7 +30,7 @@ video{width:100%;height:100%;display:block}
 .map b{width:14px;height:2px;background:var(--sand);opacity:.5}
 .toast{position:absolute;bottom:12%;left:50%;transform:translate(-50%,20px);background:var(--sand);color:var(--sea);font-weight:800;font-size:clamp(16px,3vw,30px);padding:8px 22px;border-radius:14px;opacity:0;transition:.35s;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.ov{position:absolute;inset:0;display:none;place-items:center;background:#0b3d4ab3;backdrop-filter:blur(3px);pointer-events:auto;padding:4%}
+.ov{position:absolute;inset:0;display:none;place-items:center;background:#0b3d4ab3;pointer-events:auto;padding:4%}
 .ov.show{display:grid}
 .q{background:var(--sand);color:var(--sea);border-radius:20px;padding:clamp(12px,3vw,30px);width:min(92%,720px);text-align:center;box-shadow:0 8px 0 #c9a96b}
 .q h2{margin:0 0 4px;font-size:clamp(20px,4vw,40px);line-height:1.1;font-weight:800}
@@ -75,7 +75,7 @@ ul{padding-inline-start:20px}
     <div class="map" id="map"><span>הַמְּשִׂימָה:</span><i>1</i><b></b><i>2</i><b></b><i>3</i><b></b><i>★</i></div>
     <div class="toast" id="toast"></div>
   </div>
-  <div class="ov show" id="ov"><div class="q" id="q"></div></div>
+  <div class="ov" id="ov"><div class="q" id="q"></div></div>
 </div>
 <div class="ctrl">
   <button id="pp" type="button">עצירה</button>
@@ -104,6 +104,8 @@ ul{padding-inline-start:20px}
 <script>
 {
 const v=document.getElementById('v'),ov=document.getElementById('ov'),q=document.getElementById('q'),nEl=document.getElementById('n'),cnt=document.getElementById('cnt'),toastEl=document.getElementById('toast'),mapIs=[...document.querySelectorAll('#map i')],pp=document.getElementById('pp');
+const showOv=()=>{ov.style.display='';ov.style.visibility='';ov.classList.add('show')};
+const hideOv=()=>{ov.classList.remove('show');ov.style.display='none';ov.style.visibility='hidden';void ov.offsetHeight};
 let shells=0,actx=null,toastT=0,busy=false;
 const tone=(f,d,type='sine',when=0)=>{try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.18,actx.currentTime+when);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+when+d);o.connect(g).connect(actx.destination);o.start(actx.currentTime+when);o.stop(actx.currentTime+when+d)}catch(e){}};
 const yay=()=>{tone(660,.15,'triangle');tone(880,.15,'triangle',.1);tone(1320,.3,'triangle',.2)};
@@ -135,25 +137,25 @@ const optsHTML=e=>e.o.map((s,i)=>`<button type="button" data-i="${i}">${s}</butt
 function ask(e){
   busy=true;v.pause();
   q.innerHTML=`<p>${e.lab}</p><h2>${e.h}</h2>${e.p?`<p>${e.p}</p>`:''}<div class="opts">${optsHTML(e)}</div><div class="hint" aria-live="polite"></div>`;
-  ov.classList.add('show');
+  showOv();
   q.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,h=q.querySelector('.hint');
     if(i===e.a||e.a<0){b.classList.add('yes');yay();addShell();h.style.color='#1f7a4f';h.textContent=e.ok||'יֵשׁ! עוֹד צֶדֶף לַצֶּוֶת!';
-      setTimeout(()=>{ov.classList.remove('show');busy=false;v.play().catch(()=>{});e.after&&e.after()},1300)}
+      setTimeout(()=>{hideOv();busy=false;v.play().catch(()=>{});e.after&&e.after()},1300)}
     else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');boo();h.style.color='';h.textContent=e.hint[i]}
   });
   q.querySelector('.opts button').focus();
 }
 function intro(){
   q.innerHTML=`<p>הוֹדָעָה דְּחוּפָה מִנּוֹעָה</p><h2>תּוֹם רוֹצֶה כַּדּוּר, אֲבָל בַּכְּפָר עוֹד אֵין כֶּסֶף!</h2><p>אֲנִי צְרִיכָה עוֹזְרִים חֲכָמִים לַצֶּוֶת. כָּל תְּשׁוּבָה נְכוֹנָה שָׁוָה צֶדֶף. לָמָּה צְדָפִים? תְּגַלּוּ בַּסּוֹף!</p><button class="big" type="button" id="join">אֲנִי בַּצֶּוֶת!</button>`;
-  ov.classList.add('show');
-  let joined=false;const join=ev=>{if(joined)return;joined=true;ev&&ev.preventDefault&&ev.preventDefault();try{yay()}catch(e){}addShell();toast('צֶדֶף רִאשׁוֹן! בְּרוּכִים הַבָּאִים לַצֶּוֶת',2200);ov.classList.remove('show');const p=v.play();p&&p.catch&&p.catch(()=>{pp.textContent='הַמְשֵׁךְ ▶';toast('לחצו על "המשך" כדי להתחיל',4000)})};
+  showOv();
+  let joined=false;const join=ev=>{if(joined)return;joined=true;ev&&ev.preventDefault&&ev.preventDefault();try{yay()}catch(e){}addShell();toast('צֶדֶף רִאשׁוֹן! בְּרוּכִים הַבָּאִים לַצֶּוֶת',2200);hideOv();const p=v.play();p&&p.catch&&p.catch(()=>{pp.textContent='הַמְשֵׁךְ ▶';toast('לחצו על "המשך" כדי להתחיל',4000)})};
   const jb=document.getElementById('join');jb.addEventListener('click',join);jb.addEventListener('touchend',join);jb.addEventListener('pointerup',join);
 }
 function end(){
   busy=true;v.pause();
   q.innerHTML=`<p>הַמְּשִׂימָה הֻשְׁלְמָה!</p><h2>אֲסַפְתֶּם ${shells} מִתּוֹךְ 9 צְדָפִים</h2><p><b>הַמִּשְׁפָּט לַאֲרוּחַת הָעֶרֶב:</b><br>כֶּסֶף זֶה מַשֶּׁהוּ שֶׁכֻּלָּם מַסְכִּימִים לְקַבֵּל</p><p>וּבַבַּיִת: תִּמְצְאוּ מַשֶּׁהוּ שֶׁכֻּלָּם בַּבַּיִת מַסְכִּימִים לְקַבֵּל. וּבַפֶּרֶק הַבָּא: מָה אֶפְשָׁר לַעֲשׂוֹת עִם כָּל הַצְּדָפִים שֶׁלָּכֶם?</p><button class="big" type="button" id="again">עוֹד פַּעַם!</button>`;
-  ov.classList.add('show');tone(523,.2,'triangle');tone(659,.2,'triangle',.18);tone(784,.2,'triangle',.36);tone(1046,.5,'triangle',.54);
+  showOv();tone(523,.2,'triangle');tone(659,.2,'triangle',.18);tone(784,.2,'triangle',.36);tone(1046,.5,'triangle',.54);
   document.getElementById('again').onclick=restart;
 }
 function restart(){shells=0;nEl.textContent=0;station(0);EV.forEach(e=>e.done=false);v.currentTime=0;busy=false;intro()}
@@ -180,7 +182,7 @@ document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>{
   if(j<0){restart();return}
   const e=qs[j];shells=1+j;nEl.textContent=shells;
   EV.forEach(x=>x.done=x.t<e.t);station(EV.filter(x=>x.kind==='st'&&x.t<e.t).length);
-  ov.classList.remove('show');busy=false;v.currentTime=Math.max(0,e.t-4);v.play();
+  hideOv();busy=false;v.currentTime=Math.max(0,e.t-4);v.play();
 });
 intro();requestAnimationFrame(tick);
 }

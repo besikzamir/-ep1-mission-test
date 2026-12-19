@@ -64,7 +64,7 @@ ul{padding-inline-start:20px}
 <body>
 <header><div>
 <h1>פרק 1 במצב משימה: דוגמה בלי לצלם אף שוט חדש</h1>
-<p style="font-weight:800;color:#ff9aa6;margin:0">עדכון 3 · 19.12 19:25</p><p>אותו סרטון בדיוק (גרסה 47). כל מה שהילד רואה כתוב בניקוד. מעליו: גיוס לצוות, מונה צדפים, מפה עם 3 תחנות ו-8 עצירות שבהן הילד לוחץ על תשובה.</p>
+<p style="font-weight:800;color:#ff9aa6;margin:0">עדכון 4 · 19.12 19:30</p><p>אותו סרטון בדיוק (גרסה 47). כל מה שהילד רואה כתוב בניקוד. מעליו: גיוס לצוות, מונה צדפים, מפה עם 3 תחנות ו-8 עצירות שבהן הילד לוחץ על תשובה.</p>
 </div></header>
 
 <div class="stagewrap">
@@ -105,7 +105,7 @@ ul{padding-inline-start:20px}
 {
 const v=document.getElementById('v'),ov=document.getElementById('ov'),q=document.getElementById('q'),nEl=document.getElementById('n'),cnt=document.getElementById('cnt'),toastEl=document.getElementById('toast'),mapIs=[...document.querySelectorAll('#map i')],pp=document.getElementById('pp');
 const showOv=()=>{ov.style.display='';ov.style.visibility='';ov.classList.add('show')};
-const hideOv=()=>{ov.classList.remove('show');ov.style.display='none';ov.style.visibility='hidden';void ov.offsetHeight};
+let hidAt=0;const hideOv=()=>{hidAt=performance.now();ov.classList.remove('show');ov.style.display='none';ov.style.visibility='hidden';void ov.offsetHeight};
 let shells=0,actx=null,toastT=0,busy=false;
 const tone=(f,d,type='sine',when=0)=>{try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.18,actx.currentTime+when);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+when+d);o.connect(g).connect(actx.destination);o.start(actx.currentTime+when);o.stop(actx.currentTime+when+d)}catch(e){}};
 const yay=()=>{tone(660,.15,'triangle');tone(880,.15,'triangle',.1);tone(1320,.3,'triangle',.2)};
@@ -150,7 +150,7 @@ function intro(){
   q.innerHTML=`<p>הוֹדָעָה דְּחוּפָה מִנּוֹעָה</p><h2>תּוֹם רוֹצֶה כַּדּוּר, אֲבָל בַּכְּפָר עוֹד אֵין כֶּסֶף!</h2><p>אֲנִי צְרִיכָה עוֹזְרִים חֲכָמִים לַצֶּוֶת. כָּל תְּשׁוּבָה נְכוֹנָה שָׁוָה צֶדֶף. לָמָּה צְדָפִים? תְּגַלּוּ בַּסּוֹף!</p><button class="big" type="button" id="join">אֲנִי בַּצֶּוֶת!</button>`;
   showOv();
   let joined=false;const join=ev=>{if(joined)return;joined=true;ev&&ev.preventDefault&&ev.preventDefault();try{yay()}catch(e){}addShell();toast('צֶדֶף רִאשׁוֹן! בְּרוּכִים הַבָּאִים לַצֶּוֶת',2200);hideOv();const p=v.play();p&&p.catch&&p.catch(()=>{pp.textContent='הַמְשֵׁךְ ▶';toast('לחצו על "המשך" כדי להתחיל',4000)})};
-  const jb=document.getElementById('join');jb.addEventListener('click',join);jb.addEventListener('touchend',join);jb.addEventListener('pointerup',join);
+  const jb=document.getElementById('join');jb.addEventListener('click',join);
 }
 function end(){
   busy=true;v.pause();
@@ -170,14 +170,14 @@ function tick(){
 }
 v.addEventListener('ended',()=>{const e=EV[EV.length-1];if(!e.done){e.done=true;end()}});
 v.addEventListener('play',()=>pp.textContent='עצירה');v.addEventListener('pause',()=>pp.textContent='המשך');
-pp.onclick=()=>{if(busy||ov.classList.contains('show'))return;v.paused?v.play().catch(()=>{}):v.pause()};
-document.getElementById('rs').onclick=restart;
+pp.onclick=()=>{if(performance.now()-hidAt<700)return;if(busy||ov.classList.contains('show'))return;v.paused?v.play().catch(()=>{}):v.pause()};
+document.getElementById('rs').onclick=()=>{if(performance.now()-hidAt<700)return;restart()};
 
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const qs=EV.filter(e=>e.kind==='q');
 document.getElementById('steps').innerHTML=`<button type="button" data-j="-1"><time>0:00</time><span><b>גיוס לצוות</b><small>נועה מזמינה את הילד להצטרף. צדף ראשון על הלחיצה.</small></span></button>`+
  qs.map((e,j)=>`<button type="button" data-j="${j}"><time>${fmt(e.t)}</time><span><b>${e.h}</b><small>${e.lab} · ${e.o.join(' / ')}</small></span></button>`).join('');
-document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>{if(performance.now()-hidAt<700)return;
   const j=+b.dataset.j;document.getElementById('stage').scrollIntoView({behavior:'smooth',block:'center'});
   if(j<0){restart();return}
   const e=qs[j];shells=1+j;nEl.textContent=shells;

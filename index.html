@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>פרק 1 במצב משימה</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="משימת הצדפים">
+<meta name="theme-color" content="#000000">
 <meta name="claude:search" content="דוגמה אינטראקטיבית של פרק 1 בסדרת חינוך פיננסי לילדים, במבנה משימה. הצופה מצטרף לצוות, הסרטון עוצר בשאלות, ולוחצים על תשובה כדי לאסוף צדפים במונה שעל המסך. בדומה לסרטונים אינטראקטיביים לילדים בסגנון דורה, עם מפת תחנות ומסך סיום.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
@@ -76,7 +83,7 @@ video{object-fit:contain;background:#000}
 <body>
 <header><div>
 <h1>פרק 1 במצב משימה: דוגמה בלי לצלם אף שוט חדש</h1>
-<p style="font-weight:800;color:#ff9aa6;margin:0">עדכון 6 · מסך מלא</p><p>אותו סרטון בדיוק (גרסה 50, סופית). כל מה שהילד רואה כתוב בניקוד. מעליו: גיוס לצוות, מונה צדפים, מפה עם 3 תחנות ו-8 עצירות שבהן הילד לוחץ על תשובה.</p>
+<p style="font-weight:800;color:#ff9aa6;margin:0">עדכון 7 · אפליקציה</p><p>אותו סרטון בדיוק (גרסה 50, סופית). כל מה שהילד רואה כתוב בניקוד. מעליו: גיוס לצוות, מונה צדפים, מפה עם 3 תחנות ו-8 עצירות שבהן הילד לוחץ על תשובה.</p>
 </div></header>
 
 <div class="stagewrap" id="sw">
@@ -160,7 +167,7 @@ function ask(e){
   q.querySelector('.opts button').focus();
 }
 function intro(){
-  q.innerHTML=`<p>הוֹדָעָה דְּחוּפָה מִנּוֹעָה</p><h2>תּוֹם רוֹצֶה כַּדּוּר, אֲבָל בַּכְּפָר עוֹד אֵין כֶּסֶף!</h2><p>אֲנִי צְרִיכָה עוֹזְרִים חֲכָמִים לַצֶּוֶת. כָּל תְּשׁוּבָה נְכוֹנָה שָׁוָה צֶדֶף. לָמָּה צְדָפִים? תְּגַלּוּ בַּסּוֹף!</p><button class="big" type="button" id="join">אֲנִי בַּצֶּוֶת!</button><p style="margin:10px 0 0;font-size:12px;opacity:.6">עדכון 6 · מסך מלא</p>`;
+  q.innerHTML=`<p>הוֹדָעָה דְּחוּפָה מִנּוֹעָה</p><h2>תּוֹם רוֹצֶה כַּדּוּר, אֲבָל בַּכְּפָר עוֹד אֵין כֶּסֶף!</h2><p>אֲנִי צְרִיכָה עוֹזְרִים חֲכָמִים לַצֶּוֶת. כָּל תְּשׁוּבָה נְכוֹנָה שָׁוָה צֶדֶף. לָמָּה צְדָפִים? תְּגַלּוּ בַּסּוֹף!</p><button class="big" type="button" id="join">אֲנִי בַּצֶּוֶת!</button><p style="margin:10px 0 0;font-size:12px;opacity:.6">עדכון 7 · אפליקציה</p>`;
   showOv();
   let joined=false;const join=ev=>{if(joined)return;joined=true;ev&&ev.preventDefault&&ev.preventDefault();try{yay()}catch(e){}addShell();toast('צֶדֶף רִאשׁוֹן! בְּרוּכִים הַבָּאִים לַצֶּוֶת',2200);hideOv();try{const sw=document.getElementById('sw');const r=sw.requestFullscreen||sw.webkitRequestFullscreen;r&&Promise.resolve(r.call(sw)).catch(()=>{})}catch(e){}const p=v.play();p&&p.catch&&p.catch(()=>{pp.textContent='הַמְשֵׁךְ ▶';toast('לחצו על "המשך" כדי להתחיל',4000)})};
   const jb=document.getElementById('join');jb.addEventListener('click',join);

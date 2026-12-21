@@ -6,7 +6,8 @@
 <title>העז הפיננסית · פרק 1: מה זה כסף?</title>
 <meta property="og:title" content="העז הפיננסית · פרק 1: מה זה כסף?">
 <meta property="og:description" content="פרק משימה אינטראקטיבי לילדים בני 6-9: עוזרים לתום להשיג כדור ומגלים איך נולד הכסף. חינם.">
-<meta property="og:image" content="https://nqtrader.netlify.app/icon-512.png">
+<meta property="og:url" content="https://haez-hafinasit.netlify.app/">
+<meta property="og:image" content="https://haez-hafinasit.netlify.app/og.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -82,7 +83,7 @@ video{object-fit:contain;background:#000}
 @media (orientation:portrait) and (max-width:760px){.rot{display:block}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<script>window.addEventListener('error',function(e){var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:999;background:#c00;color:#fff;font:14px sans-serif;padding:8px;direction:ltr';d.textContent='ERR: '+(e.message||e)+' @'+(e.lineno||'');(document.body||document.documentElement).appendChild(d)});</script>
+<script>window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf(location.origin)!==0)return;var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:999;background:#c00;color:#fff;font:14px sans-serif;padding:8px;direction:ltr';d.textContent='ERR: '+(e.message||e)+' @'+(e.lineno||'');(document.body||document.documentElement).appendChild(d)});</script>
 </head>
 <body>
 <header></header>
@@ -156,7 +157,7 @@ function ask(e){
   q.querySelector('.opts button').focus();
 }
 function intro(){
-  q.innerHTML=`<p>הוֹדָעָה דְּחוּפָה מִנּוֹעָה</p><h2>תּוֹם רוֹצֶה כַּדּוּר, אֲבָל בַּכְּפָר עוֹד אֵין כֶּסֶף!</h2><p>אֲנִי צְרִיכָה עוֹזְרִים חֲכָמִים לַצֶּוֶת. כָּל תְּשׁוּבָה נְכוֹנָה שָׁוָה צֶדֶף. לָמָּה צְדָפִים? תְּגַלּוּ בַּסּוֹף!</p><button class="big" type="button" id="join">אֲנִי בַּצֶּוֶת!</button><p style="margin:10px 0 0;font-size:12px;opacity:.6">עדכון 10 · העז הפיננסית</p>`;
+  q.innerHTML=`<p>הוֹדָעָה דְּחוּפָה מִנּוֹעָה</p><h2>תּוֹם רוֹצֶה כַּדּוּר, אֲבָל בַּכְּפָר עוֹד אֵין כֶּסֶף!</h2><p>אֲנִי צְרִיכָה עוֹזְרִים חֲכָמִים לַצֶּוֶת. כָּל תְּשׁוּבָה נְכוֹנָה שָׁוָה צֶדֶף. לָמָּה צְדָפִים? תְּגַלּוּ בַּסּוֹף!</p><button class="big" type="button" id="join">אֲנִי בַּצֶּוֶת!</button><p style="margin:10px 0 0;font-size:12px;opacity:.6">עדכון 11 · העז הפיננסית</p>`;
   showOv();
   let joined=false;const join=ev=>{if(joined)return;joined=true;ev&&ev.preventDefault&&ev.preventDefault();try{yay()}catch(e){}addShell();toast('צֶדֶף רִאשׁוֹן! בְּרוּכִים הַבָּאִים לַצֶּוֶת',2200);hideOv();try{const sw=document.getElementById('sw');const r=sw.requestFullscreen||sw.webkitRequestFullscreen;r&&Promise.resolve(r.call(sw)).catch(()=>{})}catch(e){}const p=v.play();p&&p.catch&&p.catch(()=>{pp.textContent='הַמְשֵׁךְ ▶';toast('לחצו על "המשך" כדי להתחיל',4000)})};
   const jb=document.getElementById('join');jb.addEventListener('click',join);

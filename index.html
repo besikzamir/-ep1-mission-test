@@ -3,13 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>פרק 1 במצב משימה</title>
+<title>העז הפיננסית · פרק 1: מה זה כסף?</title>
+<meta property="og:title" content="העז הפיננסית · פרק 1: מה זה כסף?">
+<meta property="og:description" content="פרק משימה אינטראקטיבי לילדים בני 6-9: עוזרים לתום להשיג כדור ומגלים איך נולד הכסף. חינם.">
+<meta property="og:image" content="https://nqtrader.netlify.app/icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="משימת הצדפים">
+<meta name="apple-mobile-web-app-title" content="העז הפיננסית">
 <meta name="theme-color" content="#000000">
 <meta name="claude:search" content="דוגמה אינטראקטיבית של פרק 1 בסדרת חינוך פיננסי לילדים, במבנה משימה. הצופה מצטרף לצוות, הסרטון עוצר בשאלות, ולוחצים על תשובה כדי לאסוף צדפים במונה שעל המסך. בדומה לסרטונים אינטראקטיביים לילדים בסגנון דורה, עם מפת תחנות ומסך סיום.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,10 +84,7 @@ video{object-fit:contain;background:#000}
 </style>
 </head>
 <body>
-<header><div>
-<h1>פרק 1 במצב משימה: דוגמה בלי לצלם אף שוט חדש</h1>
-<p style="font-weight:800;color:#ff9aa6;margin:0">עדכון 8 · גרסה מלוטשת</p><p>אותו סרטון בדיוק (גרסה 50, סופית). כל מה שהילד רואה כתוב בניקוד. מעליו: גיוס לצוות, מונה צדפים, מפה עם 3 תחנות ו-8 עצירות שבהן הילד לוחץ על תשובה.</p>
-</div></header>
+<header></header>
 
 <div class="stagewrap" id="sw">
 <div class="stage" id="stage">
@@ -103,19 +103,7 @@ video{object-fit:contain;background:#000}
 </div>
 </div>
 
-<main>
-<h3>מה הילד עושה, ומתי</h3>
-<p class="note">לחיצה על שורה קופצת לרגע הזה בסרטון. כל השאלות לפניו נספרות כאילו נענו.</p>
-<div class="steps" id="steps"></div>
-
-<h3>מה חסר כדי שזו תהיה הגרסה האמיתית</h3>
-<ul>
-<li><b>קול במקום טקסט.</b> הגיוס, התשובות והרמזים נקראים בקול של נועה (בערך 15 משפטים קצרים ב-ElevenLabs). ילד בן 7 לא צריך לקרוא כדי לשחק.</li>
-<li><b>עיצוב סופי.</b> המונה, המפה והכרטיסים בסגנון הסדרה, עם צליל קבוע לכל צדף.</li>
-<li><b>אותו קוד עובד גם באפליקציה.</b> זו בדיוק ההתנהגות של שלב 2 באפליקציה: הסרטון עוצר, הילד לוחץ, תשובה נכונה = צדף, תשובה לא נכונה = רמז וניסיון נוסף.</li>
-</ul>
-<p class="note">הסרטון כאן דחוס לאיכות 540p כדי שייטען מהר. השאלות וזמני העצירה נבנו על התזמון של גרסה 50.</p>
-</main>
+<main><div class="steps" id="steps"></div></main>
 
 <svg width="0" height="0" style="position:absolute"><defs>
 <g id="shell"><path d="M32 6c-12 0-22 10-22 23 0 15 10 27 22 29 12-2 22-14 22-29C54 16 44 6 32 6z" fill="#ff9aa6"/><path d="M32 12c-8 0-15 7-15 16 0 10 7 18 15 20 8-2 15-10 15-20 0-9-7-16-15-16z" fill="#ffc2c9"/><path d="M32 18c-5 0-9 4-9 10 0 6 4 11 9 12 5-1 9-6 9-12 0-6-4-10-9-10z" fill="#ff7f8e"/><circle cx="32" cy="29" r="4" fill="#fff4f5"/></g>
@@ -167,7 +155,7 @@ function ask(e){
   q.querySelector('.opts button').focus();
 }
 function intro(){
-  q.innerHTML=`<p>הוֹדָעָה דְּחוּפָה מִנּוֹעָה</p><h2>תּוֹם רוֹצֶה כַּדּוּר, אֲבָל בַּכְּפָר עוֹד אֵין כֶּסֶף!</h2><p>אֲנִי צְרִיכָה עוֹזְרִים חֲכָמִים לַצֶּוֶת. כָּל תְּשׁוּבָה נְכוֹנָה שָׁוָה צֶדֶף. לָמָּה צְדָפִים? תְּגַלּוּ בַּסּוֹף!</p><button class="big" type="button" id="join">אֲנִי בַּצֶּוֶת!</button><p style="margin:10px 0 0;font-size:12px;opacity:.6">עדכון 8 · גרסה מלוטשת</p>`;
+  q.innerHTML=`<p>הוֹדָעָה דְּחוּפָה מִנּוֹעָה</p><h2>תּוֹם רוֹצֶה כַּדּוּר, אֲבָל בַּכְּפָר עוֹד אֵין כֶּסֶף!</h2><p>אֲנִי צְרִיכָה עוֹזְרִים חֲכָמִים לַצֶּוֶת. כָּל תְּשׁוּבָה נְכוֹנָה שָׁוָה צֶדֶף. לָמָּה צְדָפִים? תְּגַלּוּ בַּסּוֹף!</p><button class="big" type="button" id="join">אֲנִי בַּצֶּוֶת!</button><p style="margin:10px 0 0;font-size:12px;opacity:.6">עדכון 9 · העז הפיננסית</p>`;
   showOv();
   let joined=false;const join=ev=>{if(joined)return;joined=true;ev&&ev.preventDefault&&ev.preventDefault();try{yay()}catch(e){}addShell();toast('צֶדֶף רִאשׁוֹן! בְּרוּכִים הַבָּאִים לַצֶּוֶת',2200);hideOv();try{const sw=document.getElementById('sw');const r=sw.requestFullscreen||sw.webkitRequestFullscreen;r&&Promise.resolve(r.call(sw)).catch(()=>{})}catch(e){}const p=v.play();p&&p.catch&&p.catch(()=>{pp.textContent='הַמְשֵׁךְ ▶';toast('לחצו על "המשך" כדי להתחיל',4000)})};
   const jb=document.getElementById('join');jb.addEventListener('click',join);
